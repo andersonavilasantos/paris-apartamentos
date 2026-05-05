@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#1F4E78">
+<title>Apartamentos Paris · 24-27 dez 2026</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0; padding: 0;
+    background: #f5f7fa; color: #1a1a1a;
+    min-height: 100vh;
+  }
+  .wrapper { max-width: 720px; margin: 0 auto; padding: 16px 14px 80px; }
+
+  header {
+    background: linear-gradient(135deg, #1F4E78 0%, #2E75B6 100%);
+    color: #fff; padding: 22px 18px; border-radius: 14px; margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(31,78,120,0.2);
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; line-height: 1.2; }
+  header p { margin: 0; font-size: 13px; opacity: 0.92; line-height: 1.4; }
+
+  .info-pills {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.18); padding: 5px 11px;
+    border-radius: 999px; font-size: 11px; font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 14px;
+    background: #fff; padding: 6px; border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    position: sticky; top: 8px; z-index: 10;
+  }
+  .tab {
+    flex: 1; padding: 10px 6px; cursor: pointer; background: transparent;
+    border-radius: 8px; font-weight: 600; color: #666; border: none;
+    font-size: 12px; transition: all 0.15s; touch-action: manipulation;
+  }
+  .tab.active { background: #1F4E78; color: #fff; box-shadow: 0 2px 6px rgba(31,78,120,0.3); }
+  .tab .count { font-size: 10px; opacity: 0.75; display: block; margin-top: 2px; }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade 0.2s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: #fff; border-radius: 12px; padding: 14px;
+    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border-left: 4px solid #2E75B6;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .card.airbnb { border-left-color: #FF385C; }
+  .card.over-budget { opacity: 0.78; }
+  .card:active { transform: scale(0.99); }
+
+  .card-top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .card-title {
+    font-size: 15px; font-weight: 700; line-height: 1.3; color: #111;
+    flex: 1; min-width: 0;
+  }
+  .pos-badge {
+    background: #1F4E78; color: #fff; min-width: 32px; height: 32px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; flex-shrink: 0;
+  }
+  .pos-badge.gold { background: #d4a017; }
+  .pos-badge.silver { background: #97a3b6; }
+  .pos-badge.bronze { background: #b8763a; }
+
+  .badges {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+  }
+  .b {
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .b-platform-booking { background: #2E75B6; color: #fff; }
+  .b-platform-airbnb { background: #FF385C; color: #fff; }
+  .b-nota { background: #1F4E78; color: #fff; }
+  .b-nota.airbnb { background: #FF385C; }
+  .b-bairro { background: #e8eef5; color: #1F4E78; }
+  .b-size { background: #f0f4f8; color: #444; }
+  .b-ok { background: #C6EFCE; color: #1f6e2c; }
+  .b-no { background: #FFC7CE; color: #9c1a2a; }
+
+  .card-why {
+    color: #555; font-size: 13px; line-height: 1.45; margin-bottom: 10px;
+  }
+
+  .card-bottom {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding-top: 10px; border-top: 1px solid #eef0f3;
+  }
+  .price {
+    font-size: 18px; font-weight: 700; color: #1F4E78;
+  }
+  .price small { font-size: 10px; font-weight: 500; color: #888; display: block; line-height: 1; }
+
+  .btn-open {
+    background: #2E75B6; color: #fff; padding: 10px 16px; border-radius: 8px;
+    text-decoration: none; font-weight: 700; font-size: 13px;
+    box-shadow: 0 2px 4px rgba(46,117,182,0.3);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-open:active { transform: scale(0.97); }
+  .btn-open.airbnb { background: #FF385C; box-shadow: 0 2px 4px rgba(255,56,92,0.3); }
+
+  .footer-note {
+    text-align: center; padding: 18px 14px;
+    color: #888; font-size: 11px; line-height: 1.5;
+  }
+
+  /* Desktop adjustments */
+  @media (min-width: 720px) {
+    .wrapper { padding: 24px 20px 80px; }
+    header h1 { font-size: 28px; }
+    header p { font-size: 14px; }
+    .pill { font-size: 12px; padding: 6px 14px; }
+    .tab { font-size: 14px; padding: 12px 8px; }
+    .card { padding: 18px; }
+    .card-title { font-size: 17px; }
+    .price { font-size: 20px; }
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .grid .card { margin-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<header>
+  <h1>🏠 Apartamentos em Paris</h1>
+  <p>24 a 27 de dezembro de 2026 · 4 adultos · 2 quartos</p>
+  <div class="info-pills">
+    <span class="pill">3 noites</span>
+    <span class="pill">Orçamento: R$ 7.500</span>
+    <span class="pill">Booking + Airbnb</span>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('top', this)">⭐ Top<span class="count">10 escolhas</span></button>
+  <button class="tab" onclick="showTab('booking', this)">Booking<span class="count">19 anúncios</span></button>
+  <button class="tab" onclick="showTab('airbnb', this)">Airbnb<span class="count">16 anúncios</span></button>
+</div>
+
+<!-- ============ TOP PICKS ============ -->
+<div id="top" class="panel active">
+  <div class="grid">
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">duplex top central Marais</div>
+      <div class="pos-badge gold">1º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-booking">Booking</span>
+      <span class="b b-nota">Nota 7.4</span>
+      <span class="b b-bairro">📍 4º arr · 350m</span>
+      <span class="b b-size">90 m² duplex</span>
+    </div>
+    <div class="card-why">Duplex de 90 m² no Marais — melhor espaço por preço, Location 10/10</div>
+    <div class="card-bottom">
+      <div class="price">R$ 6.258<small>3 noites</small></div>
+      <a class="btn-open" href="https://www.booking.com/hotel/fr/duplex-top-central-marais.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">RESIDENCE LANCASTER</div>
+      <div class="pos-badge silver">2º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-booking">Booking</span>
+      <span class="b b-nota">Nota 8.0 (173)</span>
+      <span class="b b-bairro">📍 4º arr · 250m</span>
+      <span class="b b-size">57 m²</span>
+    </div>
+    <div class="card-why">Melhor combinação avaliação + tamanho + preço no Marais</div>
+    <div class="card-bottom">
+      <div class="price">R$ 5.525<small>3 noites</small></div>
+      <a class="btn-open" href="https://www.booking.com/hotel/fr/residence-lancaster.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <div class="card airbnb">
+    <div class="card-top">
+      <div class="card-title">Tranquilo sem vizinhos 5P</div>
+      <div class="pos-badge bronze">3º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-airbnb">Airbnb</span>
+      <span class="b b-nota airbnb">★ 4.92 (161)</span>
+      <span class="b b-bairro">📍 16º arr</span>
+      <span class="b b-size">3 camas</span>
+    </div>
+    <div class="card-why">Maior nota do Airbnb dentro do orçamento</div>
+    <div class="card-bottom">
+      <div class="price">R$ 5.367<small>3 noites</small></div>
+      <a class="btn-open airbnb" href="https://www.airbnb.com.br/rooms/1122185685856903911?check_in=2026-12-24&check_out=2026-12-27&adults=4" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <div class="card airbnb">
+    <div class="card-top">
+      <div class="card-title">Apartamento encantador no centro</div>
+      <div class="pos-badge">4º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-airbnb">Airbnb</span>
+      <span class="b b-nota airbnb">★ 4.91 (43)</span>
+      <span class="b b-bairro">📍 1º arr</span>
+    </div>
+    <div class="card-why">1º arrondissement — coração de Paris, ótima nota</div>
+    <div class="card-bottom">
+      <div class="price">R$ 5.577<small>3 noites</small></div>
+      <a class="btn-open airbnb" href="https://www.airbnb.com.br/rooms/997200944694726285?check_in=2026-12-24&check_out=2026-12-27&adults=4" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">Superbe 3 pièces au cœur du Marais</div>
+      <div class="pos-badge">5º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-booking">Booking</span>
+      <span class="b b-nota">Novo</span>
+      <span class="b b-bairro">📍 Marais · 500m</span>
+      <span class="b b-size">65 m²</span>
+    </div>
+    <div class="card-why">Mais barato do Booking, 65 m² no Marais (sem reviews ainda)</div>
+    <div class="card-bottom">
+      <div class="price">R$ 4.642<small>3 noites</small></div>
+      <a class="btn-open" href="https://www.booking.com/hotel/fr/superbe-3-pieces-au-coeur-du-marais-charme-parisien.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <div class="card airbnb">
+    <div class="card-top">
+      <div class="card-title">Apartamento no centro de Paris</div>
+      <div class="pos-badge">6º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-airbnb">Airbnb</span>
+      <span class="b b-nota airbnb">★ 4.85 (114)</span>
+      <span class="b b-bairro">📍 2º arr</span>
+    </div>
+    <div class="card-why">2º arrondissement — próximo ao Louvre/Opéra</div>
+    <div class="card-bottom">
+      <div class="price">R$ 6.476<small>3 noites</small></div>
+      <a class="btn-open airbnb" href="https://www.airbnb.com.br/rooms/1333913752351344755?check_in=2026-12-24&check_out=2026-12-27&adults=4" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">WS Hôtel de Ville - Le Marais</div>
+      <div class="pos-badge">7º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-booking">Booking</span>
+      <span class="b b-nota">Nota 7.3 (854)</span>
+      <span class="b b-bairro">📍 4º arr · 150m</span>
+      <span class="b b-size">25 m²</span>
+    </div>
+    <div class="card-why">Mais central de todos (150m), apartamento compacto bem avaliado</div>
+    <div class="card-bottom">
+      <div class="price">R$ 4.958<small>3 noites</small></div>
+      <a class="btn-open" href="https://www.booking.com/hotel/fr/apartment-ws-de-ville-le-marais.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <div class="card airbnb">
+    <div class="card-top">
+      <div class="card-title">O Ateliê do Faubourg-Bastilha</div>
+      <div class="pos-badge">8º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-airbnb">Airbnb</span>
+      <span class="b b-nota airbnb">★ 4.96 (136)</span>
+      <span class="b b-bairro">📍 11º arr</span>
+    </div>
+    <div class="card-why">Maior nota geral do Airbnb (4.96)! Bairro Bastille</div>
+    <div class="card-bottom">
+      <div class="price">R$ 5.715<small>3 noites</small></div>
+      <a class="btn-open airbnb" href="https://www.airbnb.com.br/rooms/1045454934417997020?check_in=2026-12-24&check_out=2026-12-27&adults=4" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">3BR Marais Aubriot</div>
+      <div class="pos-badge">9º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-booking">Booking</span>
+      <span class="b b-nota">Novo</span>
+      <span class="b b-bairro">📍 4º arr · 450m</span>
+      <span class="b b-size">136 m²</span>
+    </div>
+    <div class="card-why">136 m² (gigante), 2 quartos + 3 banheiros</div>
+    <div class="card-bottom">
+      <div class="price">R$ 6.501<small>3 noites</small></div>
+      <a class="btn-open" href="https://www.booking.com/hotel/fr/3br-marais-aubriot.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  <div class="card airbnb">
+    <div class="card-top">
+      <div class="card-title">Apartamento luminoso e calmo</div>
+      <div class="pos-badge">10º</div>
+    </div>
+    <div class="badges">
+      <span class="b b-platform-airbnb">Airbnb</span>
+      <span class="b b-nota airbnb">★ 4.93 (28)</span>
+      <span class="b b-bairro">📍 10º arr</span>
+    </div>
+    <div class="card-why">10º arr — próximo a Gare de l'Est e Canal Saint-Martin</div>
+    <div class="card-bottom">
+      <div class="price">R$ 5.769<small>3 noites</small></div>
+      <a class="btn-open airbnb" href="https://www.airbnb.com.br/rooms/817191885388665112?check_in=2026-12-24&check_out=2026-12-27&adults=4" target="_blank">Abrir →</a>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<!-- ============ BOOKING ============ -->
+<div id="booking" class="panel">
+  <div class="grid" id="booking-list"></div>
+</div>
+
+<!-- ============ AIRBNB ============ -->
+<div id="airbnb" class="panel">
+  <div class="grid" id="airbnb-list"></div>
+</div>
+
+<div class="footer-note">
+  Busca feita em maio/2026 · Preços em BRL · Valores podem variar.<br>
+  Os links abrem o anúncio direto com 24-27/dez já preenchidos.
+</div>
+
+</div>
+
+<script>
+const bookingData = [
+  {n:"WS Hôtel de Ville - Le Marais",b:"4º arr · 150m",s:"25 m²",rt:"7.3",rv:854,p:"R$ 4.958",ok:true,u:"https://www.booking.com/hotel/fr/apartment-ws-de-ville-le-marais.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"RESIDENCE LANCASTER",b:"4º arr · 250m",s:"57 m²",rt:"8.0",rv:173,p:"R$ 5.525",ok:true,u:"https://www.booking.com/hotel/fr/residence-lancaster.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"WS Hôtel de Ville - Musée Pompidou",b:"4º arr · 300m",s:"23 m²",rt:"7.5",rv:1039,p:"R$ 4.709",ok:true,u:"https://www.booking.com/hotel/fr/apartment-ws-de-ville-musee-pompidou.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"Superbe 2BR Notre Dame Center",b:"Notre-Dame · 350m",s:"89 m²",rt:"—",rv:0,p:"R$ 5.893",ok:true,u:"https://www.booking.com/hotel/fr/superbe-2br-notre-dame-center.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"Résidence Le Marais by Studio prestige",b:"4º arr · 350m",s:"35 m²",rt:"7.6",rv:85,p:"R$ 7.392",ok:true,u:"https://www.booking.com/hotel/fr/sublime-et-neuf-appartement-le-marais.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"duplex top central Marais",b:"4º arr · 350m",s:"90 m² (duplex)",rt:"7.4",rv:18,p:"R$ 6.258",ok:true,u:"https://www.booking.com/hotel/fr/duplex-top-central-marais.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"Apartment Le Marais by Studio prestige",b:"4º arr · 350m",s:"45 m²",rt:"7.7",rv:32,p:"R$ 7.865",ok:false,u:"https://www.booking.com/hotel/fr/sublim-apartment-2-bedroom-le-marais-beaubourg-btb24.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"Residence Sébastopol - Paris",b:"1º arr · 350m",s:"65 m²",rt:"6.0",rv:2,p:"R$ 8.484",ok:false,u:"https://www.booking.com/hotel/fr/magnificent-apartment-in-the-heart-of-paris-paris1.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"3BR Marais Aubriot",b:"4º arr · 450m",s:"136 m²",rt:"—",rv:0,p:"R$ 6.501",ok:true,u:"https://www.booking.com/hotel/fr/3br-marais-aubriot.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"Loft HeartofParis",b:"Marais · 500m",s:"50 m²",rt:"8.8",rv:30,p:"R$ 8.096",ok:false,u:"https://www.booking.com/hotel/fr/loft-heartofparis-marais-chatelet-beaubourg-clim.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"Superbe 3 pièces au cœur du Marais",b:"Marais · 500m",s:"65 m²",rt:"—",rv:0,p:"R$ 4.642",ok:true,u:"https://www.booking.com/hotel/fr/superbe-3-pieces-au-coeur-du-marais-charme-parisien.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"Marais, Rue Beaubourg",b:"Marais · 500m",s:"45 m²",rt:"8.5",rv:60,p:"R$ 8.432",ok:false,u:"https://www.booking.com/hotel/fr/marais-rue-beaubourg-6-places.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"Le Circus",b:"Marais · 500m",s:"120 m²",rt:"8.0",rv:27,p:"R$ 8.146",ok:false,u:"https://www.booking.com/hotel/fr/le-circus-paris15.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"3BR Notre Dame Montebello",b:"Notre-Dame · 500m",s:"134 m²",rt:"—",rv:0,p:"R$ 7.864",ok:false,u:"https://www.booking.com/hotel/fr/3br-notre-dame-montebello.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"3BR Notre Dame Quai St Michel",b:"Notre-Dame · 600m",s:"138 m²",rt:"—",rv:0,p:"R$ 7.806",ok:false,u:"https://www.booking.com/hotel/fr/3br-notre-dame-quai-st-michel.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"2BR Eglise Notre Dame Saint Michel",b:"Notre-Dame · 600m",s:"94 m²",rt:"—",rv:0,p:"R$ 5.893",ok:true,u:"https://www.booking.com/hotel/fr/2br-eglise-notre-dame-saint-michel.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"2BR Petit Pont Front Notre Dame",b:"Notre-Dame · 600m",s:"93 m²",rt:"—",rv:0,p:"R$ 5.893",ok:true,u:"https://www.booking.com/hotel/fr/2br-petit-pont-front-notre-dame.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"3BR Rivoli Paris",b:"Rivoli · 600m",s:"140 m²",rt:"—",rv:0,p:"R$ 7.794",ok:false,u:"https://www.booking.com/hotel/fr/3br-rivoli-paris.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"},
+  {n:"Superbe 2BR Notre Dame Petit Pont",b:"Notre-Dame · 600m",s:"90 m²",rt:"—",rv:0,p:"R$ 5.893",ok:true,u:"https://www.booking.com/hotel/fr/superbe-2br-notre-dame-de-paris-petit-pont.html?checkin=2026-12-24&checkout=2026-12-27&group_adults=4&no_rooms=1"}
+];
+
+const airbnbData = [
+  {n:"Loft de luxo - Montparnasse",b:"Montparnasse (14º)",s:"3 camas",rt:"4.9",rv:99,p:"R$ 6.631",ok:true,u:"https://www.airbnb.com.br/rooms/954848807121871122?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Tranquilo sem vizinhos 5P",b:"16º arr",s:"3 camas",rt:"4.92",rv:161,p:"R$ 5.367",ok:true,u:"https://www.airbnb.com.br/rooms/1122185685856903911?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Novo apartamento 6P / Saint-Lazare",b:"8º arr",s:"3 camas",rt:"4.92",rv:155,p:"R$ 6.240",ok:true,u:"https://www.airbnb.com.br/rooms/1116398967825571976?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Novo e tranquilo com pequeno jardim",b:"16º arr",s:"3 camas",rt:"4.89",rv:94,p:"R$ 6.310",ok:true,u:"https://www.airbnb.com.br/rooms/873692072228273452?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Apartamento no centro de Paris",b:"2º arr",s:"3 camas",rt:"4.85",rv:114,p:"R$ 6.476",ok:true,u:"https://www.airbnb.com.br/rooms/1333913752351344755?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Superhost (9º arr)",b:"9º arr",s:"3 camas",rt:"4.78",rv:108,p:"R$ 7.050",ok:true,u:"https://www.airbnb.com.br/rooms/1169448155432007552?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Superhost (15º arr)",b:"15º arr",s:"3 camas",rt:"4.89",rv:18,p:"R$ 6.310",ok:true,u:"https://www.airbnb.com.br/rooms/1148240949120470088?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Paris · Charonne",b:"11º arr",s:"3 camas",rt:"4.91",rv:67,p:"R$ 6.860",ok:true,u:"https://www.airbnb.com.br/rooms/1360733134923903993?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Superhost (11º arr)",b:"11º arr",s:"3 camas",rt:"4.86",rv:123,p:"R$ 7.182",ok:true,u:"https://www.airbnb.com.br/rooms/1111694181618305806?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Elegância em Beaugrenelle",b:"15º arr",s:"3 camas",rt:"4.49",rv:47,p:"R$ 5.308",ok:true,u:"https://www.airbnb.com.br/rooms/1071563213712099188?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Loft La Fontaine - Marais",b:"3º arr (Marais)",s:"3 camas",rt:"4.85",rv:62,p:"R$ 8.587",ok:false,u:"https://www.airbnb.com.br/rooms/822376569615859317?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"O Ateliê do Faubourg-Bastilha",b:"11º arr",s:"3 camas",rt:"4.96",rv:136,p:"R$ 5.715",ok:true,u:"https://www.airbnb.com.br/rooms/1045454934417997020?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Luminoso e calmo no centro",b:"10º arr",s:"3 camas",rt:"4.93",rv:28,p:"R$ 5.769",ok:true,u:"https://www.airbnb.com.br/rooms/817191885388665112?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Top Pref. dos hóspedes",b:"3º arr (Marais)",s:"3 camas",rt:"4.94",rv:86,p:"R$ 8.991",ok:false,u:"https://www.airbnb.com.br/rooms/52820651?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Apartamento encantador no centro",b:"1º arr",s:"3 camas",rt:"4.91",rv:43,p:"R$ 5.577",ok:true,u:"https://www.airbnb.com.br/rooms/997200944694726285?check_in=2026-12-24&check_out=2026-12-27&adults=4"},
+  {n:"Doce Casa São Vicente de Paulo",b:"10º arr",s:"3 camas",rt:"4.87",rv:118,p:"R$ 7.419",ok:true,u:"https://www.airbnb.com.br/rooms/796235030619451180?check_in=2026-12-24&check_out=2026-12-27&adults=4"}
+];
+
+function makeCard(item, isAirbnb) {
+  const platCls = isAirbnb ? 'airbnb' : '';
+  const platBadge = isAirbnb ? 'b-platform-airbnb' : 'b-platform-booking';
+  const platLabel = isAirbnb ? 'Airbnb' : 'Booking';
+  const notaCls = isAirbnb ? 'b-nota airbnb' : 'b-nota';
+  const notaPrefix = isAirbnb ? '★ ' : 'Nota ';
+  const okBadge = item.ok ? '<span class="b b-ok">✓ Dentro</span>' : '<span class="b b-no">✗ Acima</span>';
+  const overCls = item.ok ? '' : 'over-budget';
+  const rvText = item.rv > 0 ? ` (${item.rv})` : '';
+  return `
+    <div class="card ${platCls} ${overCls}">
+      <div class="card-top">
+        <div class="card-title">${item.n}</div>
+      </div>
+      <div class="badges">
+        <span class="b ${platBadge}">${platLabel}</span>
+        <span class="b ${notaCls}">${notaPrefix}${item.rt}${rvText}</span>
+        <span class="b b-bairro">📍 ${item.b}</span>
+        <span class="b b-size">${item.s}</span>
+        ${okBadge}
+      </div>
+      <div class="card-bottom">
+        <div class="price">${item.p}<small>3 noites</small></div>
+        <a class="btn-open ${platCls}" href="${item.u}" target="_blank">Abrir →</a>
+      </div>
+    </div>
+  `;
+}
+
+document.getElementById('booking-list').innerHTML = bookingData.map(d => makeCard(d, false)).join('');
+document.getElementById('airbnb-list').innerHTML = airbnbData.map(d => makeCard(d, true)).join('');
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
